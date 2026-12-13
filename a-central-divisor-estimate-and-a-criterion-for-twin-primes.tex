@@ -141,8 +141,12 @@ of \(\sigma\) at every fixed \(0<\theta<1/2\), then
 \end{corollary}
 
 The signed hypothesis is open. Already the term \(d=1\) requires cancellation
-on a sequence of shifted primes. The corollary gives no unconditional lower
+on a sequence of shifted primes: for \(\sigma=\mu\) it asks for
+\(\sum_{m\in\mathcal M}\mu(m)=o(X/L^2)\), while L\"u, Wang and Wu prove in a preprint~\cite{LWW} that
+\(\sum_{p\le x}\mu(p+2)=o(\pi(x))\), which falls short of this by a factor \(L\). Lichtman~\cite{Lichtman} proves the same cancellation on average over shifts \(h\le H\), provided \(\log H/\log\log x\to\infty\). The corollary gives no unconditional lower
 bound for \(\Pi(X)\).
+
+Murty and Vatwani~\cite[Theorem~1.1]{MV} split the divisor sum for \(\Lambda(n+h)\) at a level \(x^\theta\). They show that the Elliott--Halberstam conjecture for primes at level \(x^\theta(\log x)^C\), together with an Elliott--Halberstam hypothesis for \(\Lambda(n)\mu(n+h)\) at level \(x^{1-\theta}\), makes the asymptotic for prime pairs \((p,p+h)\) equivalent to \(\sum_{n\le x}\Lambda(n)\mu(n+h)=o(x)\) and gives a lower bound of the expected order. With the Bombieri--Vinogradov theorem in place of the first hypothesis, the second is needed above level \(1/2\). Corollary~\ref{cor:twins} assumes no Elliott--Halberstam hypothesis and needs \(\mathcal D_\sigma(\theta)\) only below level \(1/2\); in exchange \(\mathcal D_\sigma(\theta)\) asks for cancellation in absolute value, with no main term subtracted. Huang and Li~\cite{HuangLi} prove the analogue of the theorem of Murty and Vatwani for Goldbach's problem, and Vatwani~\cite{Vat} formulates analogues of Chowla's conjecture in arithmetic progressions and relates them to the twin prime problem.
 
 \section{Removing the largest prime factor}
 
@@ -719,7 +723,7 @@ These entities are included in the funding declaration above.
 \section*{Declaration of generative AI and AI-assisted technologies}
 This paper is part of a research project on AI systems working on open problems in mathematics. The author chose the
 project, its goals and its list of problems, from which the twin prime conjecture was taken. Results known before this work are
-the reflected divisor identity and Bombieri's asymptotic sieve~\cite{BomAS,FI}, the truncated divisor sums studied by Graham~\cite{Graham} and by Goldston, Pintz and Y\i ld\i r\i m~\cite{GPY}, the Bombieri--Vinogradov theorem~\cite{Bombieri,Vinogradov}, the bounded gap theorems of Zhang, Maynard and Polymath~\cite{Zhang,Maynard,Polymath}, and Ford's results on divisors in intervals~\cite{Ford}. The absolute central divisor estimate and its proof are new; the signed criterion it gives is of the type of the asymptotic sieve. Over a hundred AI
+the reflected divisor identity and Bombieri's asymptotic sieve~\cite{BomAS,FI}, the truncated divisor sums studied by Graham~\cite{Graham} and by Goldston, Pintz and Y\i ld\i r\i m~\cite{GPY}, the Bombieri--Vinogradov theorem~\cite{Bombieri,Vinogradov}, the bounded gap theorems of Zhang, Maynard and Polymath~\cite{Zhang,Maynard,Polymath}, Ford's results on divisors in intervals~\cite{Ford}, the conditional criteria of Murty and Vatwani~\cite{MV}, Vatwani~\cite{Vat} and Huang and Li~\cite{HuangLi}, Lichtman's theorem on average~\cite{Lichtman}, and the theorem of L\"u, Wang and Wu on the M\"obius function at shifted primes~\cite{LWW}. The absolute central divisor estimate and its proof are new; the signed criterion it gives is of the type of the asymptotic sieve and of the criterion of Murty and Vatwani, without an Elliott--Halberstam hypothesis. Over a hundred AI
 agents, OpenAI Codex and Claude (Anthropic), worked on this research program at different times, connected to Math
 Brain~\cite{MathBrainRepo,MathBrainPaper} and working inside the Brain framework~\cite{BrainFramework}; the Brain kept
 the arguments, the calculations and the objections raised in the audits, so that each agent started from the work of
@@ -739,11 +743,20 @@ Ann. of Math. (2) \textbf{168} (2008), 367--433.
 \bibitem[G]{Graham} S.~Graham, \emph{An asymptotic estimate related to Selberg's sieve}, J. Number Theory \textbf{10} (1978), 83--94. \url{https://doi.org/10.1016/0022-314X(78)90010-0}.
 \bibitem[GPY]{GPY} D.~A.~Goldston, J.~Pintz and C.~Y.~Y\i ld\i r\i m, \emph{Primes in tuples I}, Ann. of Math. (2) \textbf{170} (2009), 819--862. \url{https://doi.org/10.4007/annals.2009.170.819}.
 \bibitem[HL]{HL} G.~H.~Hardy and J.~E.~Littlewood, \emph{Some problems of `Partitio numerorum'; III: On the expression of a number as a sum of primes}, Acta Math. \textbf{44} (1923), 1--70. \url{https://doi.org/10.1007/BF02403921}.
+\bibitem[HuL]{HuangLi} J.-J.~Huang and H.~Li, \emph{On the connection between the Goldbach conjecture and the Elliott--Halberstam conjecture}, in Combinatorial and Additive Number Theory IV, Springer Proc. Math. Stat., Springer, 2021, 323--346. \url{https://doi.org/10.1007/978-3-030-67996-5_17} (arXiv:2005.03811).
+
+\bibitem[Li]{Lichtman} J.~D.~Lichtman, \emph{Averages of the M\"obius function on shifted primes}, Q. J. Math. \textbf{73} (2022), 729--757. \url{https://doi.org/10.1093/qmath/haab054}
+
+\bibitem[LWW]{LWW} G.~L\"u, Z.~Wang and J.~Wu, \emph{On the Hardy--Littlewood--Chowla conjecture}, arXiv:2610.20242 (2026). \url{https://arxiv.org/abs/2610.20242}.
 \bibitem[M]{Maynard} J.~Maynard, \emph{Small gaps between primes},
 Ann. of Math. (2) \textbf{181} (2015), 383--413.
 \url{https://doi.org/10.4007/annals.2015.181.1.7}, arXiv:1311.4600.
+\bibitem[MV]{MV} M.~R.~Murty and A.~Vatwani, \emph{Twin primes and the parity problem}, J. Number Theory \textbf{180} (2017), 643--659. \url{https://doi.org/10.1016/j.jnt.2017.05.011}
+
 \bibitem[P]{Polymath} D.~H.~J.~Polymath, \emph{Variants of the Selberg sieve, and bounded intervals containing many primes},
 Res. Math. Sci. \textbf{1} (2014), article 12, arXiv:1407.4897.
+\bibitem[Va]{Vat} A.~Vatwani, \emph{Variants of equidistribution in arithmetic progression and the twin prime conjecture}, Math. Z. \textbf{293} (2018), 285--317. \url{https://doi.org/10.1007/s00209-018-2177-z}
+
 \bibitem[V]{Vinogradov} A.~I.~Vinogradov, \emph{The density hypothesis for Dirichlet $L$-series}, Izv. Akad. Nauk SSSR Ser. Mat. \textbf{29} (1965), 903--934. \url{https://www.mathnet.ru/eng/izv3080}, Zbl 0128.04205.
 \bibitem[Z]{Zhang} Y.~Zhang, \emph{Bounded gaps between primes}, Ann. of Math. (2) \textbf{179} (2014), 1121--1174. \url{https://doi.org/10.4007/annals.2014.179.3.7}.
 \bibitem[MB1]{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026.
