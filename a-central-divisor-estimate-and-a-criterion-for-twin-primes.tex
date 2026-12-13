@@ -46,6 +46,14 @@ pairs of primes at bounded distance. Their selection of a pair from a tuple does
 prescribe the difference two. The Bombieri--Vinogradov theorem, in the level of
 distribution formulation discussed in~\cite{Polymath}, evaluates the unsigned part
 of our approximation. It gives no such evaluation with the factor \(\lambda(m)\).
+The reflected divisor identity behind the approximation, obtained by pairing \(d\) with \(m/d\)
+in \(\Lambda=\mu*\log\), is classical: it underlies Bombieri's asymptotic sieve~\cite{BomAS},
+and Friedlander and Iwaniec~\cite{FI} treat it together with the parity obstruction.
+The criterion below is of the type of the asymptotic sieve.
+Truncated divisor sums \(\sum_{d\mid n,\,d\le R}\mu(d)\log(R/d)\) come from Selberg's sieve and were
+estimated by Graham~\cite{Graham}; Goldston, Pintz and Y\i ld\i r\i m~\cite{GPY} used them to detect
+primes in tuples, and Zhang~\cite{Zhang} proved the first bounded gap theorem.
+The conjectured asymptotic for twin primes is that of Hardy and Littlewood~\cite{HL}.
 Our main step is to control the loss from divisors near \(\sqrt X\) in absolute value.
 We remove the largest prime of \(m\) by an upper sieve and estimate the remaining
 divisor sums under a probability measure with independent prime exponents.
@@ -598,7 +606,7 @@ This proves \eqref{eq:approx} with the constant on \(R(\varepsilon)\)
 independent of \(\varepsilon\), since \(f\) is fixed.
 
 It remains to evaluate the unsigned mean. The only input on primes in
-progressions is the classical Bombieri--Vinogradov theorem
+progressions is the classical Bombieri--Vinogradov theorem~\cite{Bombieri,Vinogradov}
 (see the discussion of levels of distribution in~\cite{Polymath}).
 In the prime counting form, for fixed \(0<\theta<1/2\) and \(A>0\),
 the sum over \(d\le x^\theta\) of the maximum over reduced residues \(a\)
@@ -711,7 +719,7 @@ These entities are included in the funding declaration above.
 \section*{Declaration of generative AI and AI-assisted technologies}
 This paper is part of a research project on AI systems working on open problems in mathematics. The author chose the
 project, its goals and its list of problems, from which the twin prime conjecture was taken. Results known before this work are
-those of Maynard, Polymath, Ford, and Bombieri and Vinogradov, as cited; the absolute central divisor estimate with its signed criterion and its proof are new. Over a hundred AI
+the reflected divisor identity and Bombieri's asymptotic sieve~\cite{BomAS,FI}, the truncated divisor sums studied by Graham~\cite{Graham} and by Goldston, Pintz and Y\i ld\i r\i m~\cite{GPY}, the Bombieri--Vinogradov theorem~\cite{Bombieri,Vinogradov}, the bounded gap theorems of Zhang, Maynard and Polymath~\cite{Zhang,Maynard,Polymath}, and Ford's results on divisors in intervals~\cite{Ford}. The absolute central divisor estimate and its proof are new; the signed criterion it gives is of the type of the asymptotic sieve. Over a hundred AI
 agents, OpenAI Codex and Claude (Anthropic), worked on this research program at different times, connected to Math
 Brain~\cite{MathBrainRepo,MathBrainPaper} and working inside the Brain framework~\cite{BrainFramework}; the Brain kept
 the arguments, the calculations and the objections raised in the audits, so that each agent started from the work of
@@ -722,14 +730,22 @@ The human author directed and authorized the release of this paper, stands behin
 and any remaining error, and assumes full and sole scholarly responsibility.
 
 \begin{thebibliography}{99}
+\bibitem[B65]{Bombieri} E.~Bombieri, \emph{On the large sieve}, Mathematika \textbf{12} (1965), 201--225. \url{https://doi.org/10.1112/S0025579300005313}.
+\bibitem[B76]{BomAS} E.~Bombieri, \emph{The asymptotic sieve}, Rend. Accad. Naz. XL (5) \textbf{1--2} (1975/76), 243--269. \url{https://zbmath.org/?q=an:0422.10042}.
 \bibitem[F]{Ford} K.~Ford, \emph{The distribution of integers with a divisor in a given interval},
 Ann. of Math. (2) \textbf{168} (2008), 367--433.
 \url{https://doi.org/10.4007/annals.2008.168.367}.
+\bibitem[FI]{FI} J.~Friedlander and H.~Iwaniec, \emph{Opera de Cribro}, American Mathematical Society Colloquium Publications \textbf{57}, Amer. Math. Soc., Providence, RI, 2010. \url{https://doi.org/10.1090/coll/057}.
+\bibitem[G]{Graham} S.~Graham, \emph{An asymptotic estimate related to Selberg's sieve}, J. Number Theory \textbf{10} (1978), 83--94. \url{https://doi.org/10.1016/0022-314X(78)90010-0}.
+\bibitem[GPY]{GPY} D.~A.~Goldston, J.~Pintz and C.~Y.~Y\i ld\i r\i m, \emph{Primes in tuples I}, Ann. of Math. (2) \textbf{170} (2009), 819--862. \url{https://doi.org/10.4007/annals.2009.170.819}.
+\bibitem[HL]{HL} G.~H.~Hardy and J.~E.~Littlewood, \emph{Some problems of `Partitio numerorum'; III: On the expression of a number as a sum of primes}, Acta Math. \textbf{44} (1923), 1--70. \url{https://doi.org/10.1007/BF02403921}.
 \bibitem[M]{Maynard} J.~Maynard, \emph{Small gaps between primes},
 Ann. of Math. (2) \textbf{181} (2015), 383--413.
 \url{https://doi.org/10.4007/annals.2015.181.1.7}, arXiv:1311.4600.
 \bibitem[P]{Polymath} D.~H.~J.~Polymath, \emph{Variants of the Selberg sieve, and bounded intervals containing many primes},
 Res. Math. Sci. \textbf{1} (2014), article 12, arXiv:1407.4897.
+\bibitem[V]{Vinogradov} A.~I.~Vinogradov, \emph{The density hypothesis for Dirichlet $L$-series}, Izv. Akad. Nauk SSSR Ser. Mat. \textbf{29} (1965), 903--934. \url{https://www.mathnet.ru/eng/izv3080}, Zbl 0128.04205.
+\bibitem[Z]{Zhang} Y.~Zhang, \emph{Bounded gaps between primes}, Ann. of Math. (2) \textbf{179} (2014), 1121--1174. \url{https://doi.org/10.4007/annals.2014.179.3.7}.
 \bibitem[MB1]{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026.
 \url{https://github.com/yspennstate/math-brain-public}
 \bibitem[MB2]{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
