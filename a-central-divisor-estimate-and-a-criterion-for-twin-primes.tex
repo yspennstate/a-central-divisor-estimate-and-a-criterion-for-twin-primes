@@ -1,0 +1,735 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\IfFileExists{cleveref.sty}{\usepackage[capitalise,nameinlink]{cleveref}}{}
+\ifdefined\cref\else
+  \def\refkindlem{Lemma}
+  \def\refkindthm{Theorem}
+  \def\refkindcor{Corollary}
+  \def\refwithkind#1:#2\relax{\csname refkind#1\endcsname~\ref{#1:#2}}
+  \newcommand{\cref}[1]{\refwithkind#1\relax}
+\fi
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\title{A central divisor estimate and a criterion for twin primes}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer
+Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Research done in partnership with Axia
+(BRAG Research Partnership).}}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For \(X<m\le2X\) with \(m-2\) prime, we approximate \(\Lambda(m)\) by a divisor sum of length \(X^{1/2-\varepsilon}\) multiplied by \(1-\lambda(m)\). As \(X\) tends to infinity the upper limit of the mean absolute error normalized by \(X/\log X\) is \(O(\varepsilon^{3/50})\). This gives a signed moment criterion for the twin prime asymptotic. A signed distribution estimate on odd squarefree moduli up to \(X^{\theta_0}\) for some fixed \(\theta_0<1/2\) would imply infinitely many twin primes. The distribution estimate remains conjectural.
+\end{abstract}
+
+\noindent\textit{2020 Mathematics Subject Classification.} 11N05, 11N35, 11N37.
+
+\noindent\textit{Keywords.} twin primes, M\"obius function, Liouville function, divisors, sieve methods.
+
+\section{Introduction}
+For an integer \(m\) such that \(m-2\) is prime, the problem is to recognize primality of \(m\).
+We approximate the von Mangoldt function \(\Lambda(m)\) in mean absolute value by a short
+divisor sum times \(1-\lambda(m)\), where \(\lambda\) is the Liouville function.
+The length is \(X^{1/2-\varepsilon}\) on \(X<m\le 2X\). The error, divided by \(X/\log X\),
+tends to zero as the fixed number \(\varepsilon\) tends to zero after \(X\) tends to infinity.
+
+The bounded gap theorems of Maynard~\cite{Maynard} and Polymath~\cite{Polymath} give
+pairs of primes at bounded distance. Their selection of a pair from a tuple does not
+prescribe the difference two. The Bombieri--Vinogradov theorem, in the level of
+distribution formulation discussed in~\cite{Polymath}, evaluates the unsigned part
+of our approximation. It gives no such evaluation with the factor \(\lambda(m)\).
+Our main step is to control the loss from divisors near \(\sqrt X\) in absolute value.
+We remove the largest prime of \(m\) by an upper sieve and estimate the remaining
+divisor sums under a probability measure with independent prime exponents.
+As in the study of divisors in intervals and the multiplication table
+problem~\cite{Ford}, the number of prime factors affects the probability of
+finding a divisor near a given point. Here we count only the prime factors
+larger than the scale set by the smooth cutoff. When there are few of these,
+we retain cancellation over the small primes before counting the remaining
+divisors. When there are many, we use a second moment restricted by the
+least prime factor.
+
+\subsection{Statements}
+
+All logarithms are natural. Put
+\[
+ L=\log X,\qquad \mathcal M=\{m\in\mathbb N:X<m\le 2X,\ m-2\text{ prime}\},
+ \qquad \Pi(X)=\#\{m\in\mathcal M:m\text{ prime}\}.
+\]
+Let \(\mu\) be the M\"obius function, \(\varphi\) Euler's totient and \(\tau\) the divisor
+function. Write \(\omega(n)\) for the number of distinct prime factors of \(n\),
+\(\Omega(n)\) for their number with multiplicity, and \(\lambda(n)=(-1)^{\Omega(n)}\).
+Letters \(p,q\) denote primes unless stated otherwise. Define
+\[
+ R(t)=t^{3/50}\quad(0<t\le 1),\qquad
+ \mathfrak S=2\prod_{p>2}\left(1-\frac1{(p-1)^2}\right).
+\]
+
+
+\begin{theorem}\label{thm:central}
+Let \(f\) be a smooth function on \(\mathbb R\) supported in \([-2,2]\).
+Uniformly for \(\sqrt L\le H\le L/10\),
+\begin{equation}\label{eq:central}
+ \sum_{m\in\mathcal M}\left|\sum_{d\mid m}\mu(d)H
+ f\left(\frac{\log d-L/2}{H}\right)\right|
+ \ll_f \frac XL R(H/L).
+\end{equation}
+\end{theorem}
+
+Fix a smooth even function \(\psi\) on \(\mathbb R\), equal to one on \([-1,1]\)
+and zero off \([-2,2]\). For \(0<\varepsilon\le 1/10\), set
+\begin{equation}\label{eq:short}
+ F_\varepsilon(x)=(1/2-x)_+
+ \left(1-\psi\left(\frac{1/2-x}{\varepsilon}\right)\right)
+ \quad (x\ge -1),\qquad
+ A_\varepsilon(m)=L\sum_{d\mid m}\mu(d)F_\varepsilon(\log d/L),
+\end{equation}
+where \(y_+=\max(y,0)\). Extend \(F_\varepsilon\) smoothly to vanish on
+\((-\infty,-2]\). This is smooth also at \(1/2\), where it vanishes on a neighborhood.
+Only \(d<X^{1/2-\varepsilon}\) contribute. The implied constants below may depend on
+\(\psi\).
+
+\begin{theorem}\label{thm:criterion}
+For either \(\sigma=\lambda\) or \(\sigma=\mu\), and each fixed \(\varepsilon\) as above,
+\begin{equation}\label{eq:approx}
+ \frac LX\sum_{m\in\mathcal M}
+ \left|\Lambda(m)-(1-\sigma(m))A_\varepsilon(m)\right|
+ \le C R(\varepsilon)+O_\varepsilon(1/L)
+\end{equation}
+with \(C\) independent of \(\varepsilon\). Moreover, writing
+\(M_\sigma(X,\varepsilon)=(L/X)\sum_{m\in\mathcal M}\sigma(m)A_\varepsilon(m)\), we have
+\begin{equation}\label{eq:criterion}
+ \limsup_{X\to\infty}\left|\frac{L^2}{X}\Pi(X)-\mathfrak S
+       +M_\sigma(X,\varepsilon)\right|\le C R(\varepsilon).
+\end{equation}
+Consequently \(\Pi(X)\sim\mathfrak S X/L^2\) if and only if
+\(\lim_{\varepsilon\downarrow0}\limsup_{X\to\infty}|M_\sigma(X,\varepsilon)|=0\).
+\end{theorem}
+
+The absolute value in \eqref{eq:approx} allows any selection of the shifted primes
+without increasing the error bound. For the full set, consider the following
+signed distribution hypothesis at level \(\theta\).
+\begin{equation}\label{eq:sign}
+ \mathcal D_\sigma(\theta)\qquad
+ \sum_{\substack{d\le X^\theta\\d\ {\rm odd,\ squarefree}}}
+ \left|\sum_{\substack{m\in\mathcal M\\d\mid m}}\sigma(m)\right|
+     =o(X/L^2).
+\end{equation}
+
+\begin{corollary}\label{cor:twins}
+There exists an absolute \(\theta_0\in(0,1/2)\) such that
+\(\mathcal D_\sigma(\theta_0)\) for either choice of \(\sigma\) implies
+\(\Pi(X)\gg X/L^2\). If \(\mathcal D_\sigma(\theta)\) holds for one choice
+of \(\sigma\) at every fixed \(0<\theta<1/2\), then
+\(\Pi(X)\sim\mathfrak S X/L^2\).
+\end{corollary}
+
+The signed hypothesis is open. Already the term \(d=1\) requires cancellation
+on a sequence of shifted primes. The corollary gives no unconditional lower
+bound for \(\Pi(X)\).
+
+\section{Removing the largest prime factor}
+
+We first record elementary estimates used throughout the proof.
+The product of primes in \((n,2n]\) divides \(\binom{2n}{n}\le 4^n\).
+Summation over dyadic intervals gives
+\begin{equation}\label{eq:cheb}
+ \sum_{p\le z}\log p\ll z,\qquad
+ \sum_{p\le z}\frac{\log p}p\ll\log(2z).
+\end{equation}
+For large \(Y\) and some absolute \(c>0\) we have, uniformly in \(|v|\le c\),
+\begin{equation}\label{eq:cosine}
+ \sum_{p\le e^Y}\frac{\cos(v\log p)}p
+   =\log\frac{Y}{1+Y|v|}+O(1).
+\end{equation}
+Indeed, changing the sharp cutoff to the weight \(p^{-1/Y}\) on all primes
+costs \(O(1)\). Below \(e^Y\) use \eqref{eq:cheb} and \(1-p^{-1/Y}\le(\log p)/Y\).
+Above \(e^Y\) each band \(jY<\log p\le(j+1)Y\), \(j\ge1\), costs \(O(e^{-j})\)
+by \eqref{eq:cheb}. The weighted sum is \(\log|\zeta(1+1/Y-iv)|+O(1)\)
+by the Euler product of the Riemann zeta function, since the contributions from
+higher prime powers are absolutely bounded. For \(\Re s>1\) near 1,
+\(\zeta(s)=(s-1)^{-1}+O(1)\), by comparing the sum of \(n^{-s}\) with the
+integral from 1 to infinity, with error at most
+\(\int_1^\infty |s|x^{-1-\Re s}\,dx\). Taking \(c\) small gives \eqref{eq:cosine}.
+
+\begin{lemma}\label{lem:sieve}
+Uniformly in integers \(r\ge1\) and large \(N\),
+\[
+ \#\{N<q\le2N:q,\ rq-2\text{ prime}\}
+ \ll \frac r{\varphi(r)}\frac N{(\log N)^2}.
+\]
+\end{lemma}
+\begin{proof}
+The count vanishes for even \(r\). Let \(D=N^{1/20}\). For each odd prime
+\(p\le D\) exclude the roots of \(u(ru-2)=0\bmod p\). Their number
+\(\nu(p)\) is two unless \(p\mid r\), in which case it is one. Extend
+\(\nu\), \(g(p)=\nu(p)/p\) and \(h(p)=g(p)/(1-g(p))\) multiplicatively
+on squarefree products of these primes. Sums here run over these products.
+Put \(J=\sum_{d\le D}h(d)\) and define weights, zero for \(d>D\), by
+\[
+ w_d g(d)=J^{-1}\sum_{\substack{j\le D\\d\mid j}}\mu(j/d)\mu(j)h(j).
+\]
+Then \(w_1=1\) and \(|w_d|\le1/g(d)\le d\). For a prime pair being counted
+both primes exceed \(D\), so the square of \(\sum_{d\mid u(ru-2)}w_d\)
+majorizes its indicator. Summing the square over \(N<u\le2N\) gives
+\[
+ N\sum_{d,e\le D} w_d w_e g([d,e])+O(D^6)
+\]
+by the Chinese remainder theorem, where \([d,e]\) is the least common multiple.
+Indeed each counting error before weighting is at most \(\nu([d,e])\le de\).
+Since \(1/g(\gcd(d,e))=\sum_{j\mid\gcd(d,e)}1/h(j)\), the quadratic form equals
+\[
+ \sum_{j\le D}\frac1{h(j)}
+ \left(\sum_{\substack{d\le D\\j\mid d}}w_d g(d)\right)^2
+ =\sum_{j\le D}\frac{h(j)}{J^2}=\frac1J
+\]
+by M\"obius inversion.
+
+For small fixed \(b>0\), expand \(\prod_{2<p\le D^b}(1+h(p))\).
+Under the resulting weights \(h(d)\) normalized to sum to one, the mean of
+\(\log d\) is \(\sum_{2<p\le D^b}g(p)\log p\ll b\log D\) by \eqref{eq:cheb}.
+Choose \(b\) so at least half the mass has \(d\le D\).
+With two excluded classes at every odd prime the product is
+\(\gg(\log D)^2\) by \eqref{eq:cosine} at zero. At \(p\mid r\) its factor
+changes by the ratio
+\((p-2)/(p-1)=(1-1/p)(1-1/(p-1)^2)\).
+Thus \(J\gg(\log D)^2\varphi(r)/r\), which suffices.
+\end{proof}
+
+Discard from \(\mathcal M\) the integers with all prime factors at most
+\(e^{\sqrt L}\), and those divisible by \(q^2\) for some \(q>e^{\sqrt L}\).
+The first set has size \(O(Xe^{-\sqrt L}\sqrt L)\) by majorizing 1 by
+\((2X/m)^{1-1/\sqrt L}\) and using
+\begin{equation}\label{eq:tilt}
+ \sum_{p\le e^Y}\frac{p^{1/Y}-1}{p}\ll 1,\qquad
+ \prod_{p\le e^Y}(1-p^{-1+1/Y})^{-1}\asymp Y.
+\end{equation}
+These follow from \eqref{eq:cheb} and \eqref{eq:cosine} at zero, using
+\(e^t-1\ll t\) for \(0\le t\le1\). The second set has size \(O(Xe^{-\sqrt L})\)
+by summing \(2X/q^2\). Any weight \(O(L\tau(m))\) on the discarded sets costs
+\(O_A(X/L^A)\) for every fixed \(A>0\) by Cauchy--Schwarz, since
+\(\sum_{m\le2X}\tau(m)^2\ll XL^3\). In fact \((a+1)^2\le\binom{a+3}{3}\)
+at prime exponent \(a\), so \(\tau(m)^2\) is bounded by the number of ordered
+factorizations into four factors. Sum first over the last factor and then use
+three harmonic sums.
+
+Write each remaining \(m=qr\) with \(q\) its largest prime factor.
+Then \(q\nmid r\). Group \(q\) by
+\begin{equation}\label{eq:bands}
+ e^{Y/2}<q\le e^Y,\qquad Y=2^{-j}\log(2X),\quad j\ge0,\quad Y\ge\sqrt L.
+\end{equation}
+For this \(Y\) give all positive integers \(r\) with prime factors at most \(e^Y\)
+probability proportional to
+\begin{equation}\label{eq:law}
+ \frac r{\varphi(r)}r^{-1+1/Y}.
+\end{equation}
+Write \(\mathbb P_Y,\mathbb E_Y\) for probability and expectation. The normalizing
+sum is \(\asymp Y\) by \eqref{eq:tilt}, since the factor \(r/\varphi(r)\)
+changes the local sums by ratios \(1+O(p^{-2+1/Y})\). The exponents of
+different primes are independent. For \(p\le e^Y\), put \(b_p=\mathbb P_Y(p\mid r)\).
+Summing the local geometric series gives
+\begin{equation}\label{eq:local}
+ b_p=p^{-1+1/Y}+O(p^{-2+2/Y})\ll 1/p,\quad
+ \sum_{p\le e^Y}|b_p-1/p|\ll1,\quad
+ \mathbb P_Y(p^a\mid r)\ll p^{-a(1-1/Y)}\quad(a\ge1).
+\end{equation}
+
+\begin{lemma}\label{lem:transfer}
+For any nonnegative function \(V\) of \(r\), the sum of \(V(r)\) over
+the remaining \(m\) in a band \eqref{eq:bands} is
+\begin{equation}\label{eq:transfer}
+ \ll \frac XY e^{-L/Y}\mathbb E_Y V.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For each \(r\) occurring in the band, \(\log(X/r)>Y/2-\log 2\)
+and \(r\ge Xe^{-Y}\). Apply \cref{lem:sieve} with \(N=X/r\)
+before enlarging the range of \(r\). The sum is bounded by a constant times
+\[
+ \frac{X}{Y^2}\sum_r\frac r{\varphi(r)}\frac{V(r)}r.
+\]
+Insert \(1\le e^{1-L/Y}r^{1/Y}\) and extend the sum to the support of
+\eqref{eq:law}. Normalization gives the result.
+\end{proof}
+
+\section{Fourier estimates for the remaining factors}
+
+In this section expectation refers to \eqref{eq:law}. Set \(s=\log(m/X)\).
+Splitting the divisors according to divisibility by \(q\) writes the inner sum
+in \eqref{eq:central} exactly as \(W_1(r)-W_2(r,s)\), where
+\begin{align*}
+ W_1(r)&=\sum_{d\mid r}\mu(d)H f\left(\frac{\log d-L/2}{H}\right),\\
+ W_2(r,s)&=\sum_{d\mid r}\mu(d)H f\left(\frac{L/2+s-\log(r/d)}{H}\right).
+\end{align*}
+Indeed \(\log(qd)=L+s-\log(r/d)\). Use the majorant
+\[
+ V(r)=|W_1(r)|+\sup_{0\le s\le\log 2}|W_2(r,s)|.
+\]
+We use the Fourier convention \(f(x)=\int_{\mathbb R}\widehat f(u)e^{iux}\,du\),
+where \(\widehat f(u)=(2\pi)^{-1}\int_{\mathbb R}f(x)e^{-iux}\,dx\)
+is rapidly decreasing. At \(t=u/H\) the two divisor polynomials in the inversions,
+apart from phases independent of \(r\) at fixed \(s\), are
+\[
+ P_r(t)=\prod_{p\mid r}(1-p^{it}),\qquad Q_r(t)=r^{-it}P_r(t).
+\]
+
+\begin{lemma}\label{lem:first}
+For \(Z_r=P_r\) or \(Q_r\), any \(B\ge Y/2\), and \(u\in\mathbb R\),
+\[
+ \mathbb E_Y |Z_r(u/B)|\ll (1+|u|)^2/Y.
+\]
+This bound still holds if one prime is omitted from the product for the modulus.
+In particular \(\mathbb E_Y V\ll_f H/Y\) when \(Y<H\).
+\end{lemma}
+\begin{proof}
+The logarithm of the expectation is at most
+\[
+ -\sum_{p\le e^Y} b_p+
+ \sum_{p\le e^Y} b_p\min(2,2|u|\log p/Y)
+\]
+by independence and \(|1-e^{ix}|\le\min(2,|x|)\).
+The first sum with its sign is \(-\log Y+O(1)\) by
+\eqref{eq:local} and \eqref{eq:cosine}. Split the second at
+\(\log p=Y/(1+2|u|)\). Below the split use \eqref{eq:cheb} to get \(O(1)\).
+Above it the cost is at most \(2\log(1+2|u|)+O(1)\) by \eqref{eq:cosine}
+at zero, also when the split lies below \(\log 2\).
+Omitting one prime changes the upper estimate by \(O(1)\) in the logarithm.
+Fourier inversion gives the last assertion by taking absolute values inside the
+integrals, since the phase depending on \(s\) has modulus one.
+\end{proof}
+
+\begin{lemma}\label{lem:second}
+If \(Y\ge H\), then for every \(p\le e^Y\),
+\begin{equation}\label{eq:second}
+ \mathbb E_Y V^2\ll_f H\log(2Y/H),\qquad
+ \mathbb E_Y[{\bf1}_{p\mid r}V^2]\ll_f
+ H\log(2Y/H)\frac{(\log p)^2}{pH^2}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For either polynomial \(Z_r\) and \(|t|,|t'|\le c/2\), we claim
+\begin{equation}\label{eq:cov}
+ \left|\mathbb E_Y Z_r(t)\overline{Z_r(t')}\right|
+ \ll \frac{(1+Y|t|)(1+Y|t'|)}{Y(1+Y|t-t'|)} .
+\end{equation}
+For \(P_r\) the local expectation at \(p\) is
+\[
+ 1+b_p\big(p^{i(t-t')}-p^{it}-p^{-it'}\big).
+\]
+For \(Q_r\) conjugate the bracket and allow \(O(p^{-2+2/Y})\) error,
+since at exponent one the local polynomial is \(p^{-it}-1\) and the
+probability of higher exponents is \(O(p^{-2+2/Y})\).
+By \eqref{eq:local}, replacing \(b_p\) by \(1/p\) in these formulas
+incurs errors with bounded sum of absolute values.
+Use \(|1+z|\le\exp(\Re z+|z|^2/2)\) in the product, noting that each
+\(z\) is \(O(1/p)\). Apply \eqref{eq:cosine} at \(t-t',t,t'\) to obtain
+\eqref{eq:cov}. The same upper bound holds with one local expectation omitted.
+To insert \({\bf1}_{p\mid r}\), omit that expectation and multiply by a factor
+of modulus at most
+\begin{equation}\label{eq:mark}
+ C |tt'|(\log p)^2/p,
+\end{equation}
+using \(|1-p^{it}|\le |t|\log p\) at each positive exponent.
+
+At arbitrary frequencies the absolute expectation is at most
+\(\prod_{p\le e^Y}(1+3b_p)\ll Y^3\), also with a prime omitted.
+Thus the part of the double Fourier integral for the second moment with
+\(\max(|u|,|u'|)>cH/2\) is \(O_f(L^{-10})\), including its factor \(H^2\),
+by \(H\ge\sqrt L\), \(Y\le 2L\) and rapid decay. For the restricted moment
+the same argument retains a factor \((\log p)^2/(pH^2)\) from
+\eqref{eq:mark}, since \(|uu'|\) is absorbed by rapid decay.
+All expectations and integrals here may be interchanged by the absolute
+product bound and integrability of the transforms.
+
+Put \(D=Y/H\ge1\). On the remaining frequencies insert \eqref{eq:cov}
+with \(t=u/H,\ t'=u'/H\). Including \(H^2\), the second moment for
+\(W_1\) or \(W_2\) at fixed \(s\) is bounded, apart from the tail, by
+a constant depending on \(f\) times
+\[
+ Y\int_{\mathbb R^2}
+ \frac{(1+|u|)^{-3}(1+|u'|)^{-3}}{1+D|u-u'|}\,du\,du'
+ \ll Y\frac{\log(2D)}D.
+\]
+For the inequality integrate first on \(|u-u'|\le1\), then bound the
+kernel by \(1/D\) outside. The extra \(|uu'|\) from marking a prime or
+differentiating \(W_2\) in \(s\) only changes the required decay of the
+transforms. This gives the same estimates for \(\partial_s W_2\), also
+with the indicator inserted. Finally
+\[
+ \sup_s |W_2(r,s)|\le |W_2(r,0)|+\int_0^{\log 2}|\partial_s W_2(r,s)|\,ds .
+\]
+Squaring and applying Cauchy--Schwarz proves \eqref{eq:second}.
+\end{proof}
+
+\section{Separating small and large prime factors}
+
+Assume \(Y\ge H\). Put \(D=Y/H\) and factor \(r=r_0r_1\), putting prime
+powers with \(\log p\le H\) into \(r_0\) and all others into \(r_1\).
+The two integers are independent under \eqref{eq:law}. Write \(w=\omega(r_1)\).
+We use the constants
+\[
+ a=\frac{153}{100},\qquad v=\frac a2,\qquad
+ Q(x)=1-x+x\log x\quad (x>0).
+\]
+For any fixed \(z>0\),
+\begin{equation}\label{eq:large}
+ \mathbb E_Y z^w\ll_z D^{z-1},\qquad
+ \mathbb E_Y[z^w\tau(r_1)]\ll_z D^{2z-1}.
+\end{equation}
+Indeed the local factors in the two products are \(1+(z-1)b_p\) and
+\(1+(2z-1)b_p+O_z(p^{-2+2/Y})\), respectively, by the geometric tail
+of the prime exponents. The sum of \(b_p\) over \(H<\log p\le Y\) is
+\(\log D+O(1)\) by \eqref{eq:local} and \eqref{eq:cosine}.
+
+\begin{lemma}\label{lem:many}
+We have
+\[
+ \mathbb E_Y[{\bf1}_{w\ge a\log D}V]\ll_f D^{-Q(a)/2}\sqrt{\log(2D)} .
+\]
+\end{lemma}
+\begin{proof}
+By \eqref{eq:large} at \(z=a>1\),
+\(\mathbb P_Y(w\ge a\log D)\ll D^{a-1-a\log a}=D^{-Q(a)}\).
+This event is independent of \(r_0\).
+For \(r_0>1\), group the logarithm of its smallest prime factor into
+intervals \((U/2,U]\) with \(U=2^{-k}H\), \(k=0,1,\ldots\), stopping
+at \(1\le U<2\) and taking \((0,U]\) for this last interval.
+Write \(B_U\) for the event corresponding to a given interval.
+Then \(\mathbb P_Y(B_U)\ll 1/U\), since
+\(\prod_{\log p\le U/2}(1-b_p)\ll1/U\) by
+\eqref{eq:local} and \eqref{eq:cosine}, and the last interval needs only
+the trivial bound. Summing the restricted moment in \eqref{eq:second}
+over \(\log p\le U\) gives
+\[
+ \mathbb E_Y[{\bf1}_{B_U}V^2]\ll_f H\log(2D)(U/H)^2
+\]
+since \(\sum_{\log p\le U}(\log p)^2/p\ll U^2\) by \eqref{eq:cheb}.
+These same two bounds apply to the separate event \(r_0=1\) with \(U=H\),
+using the absence of all primes up to \(e^H\) and the unrestricted moment.
+Cauchy--Schwarz and independence now give
+\begin{align*}
+ \mathbb E_Y[{\bf1}_{B_U}{\bf1}_{w\ge a\log D}V]
+ &\le \left(\mathbb P_Y(B_U)\mathbb P_Y(w\ge a\log D)
+            \mathbb E_Y[{\bf1}_{B_U}V^2]\right)^{1/2}\\
+ &\ll_f \sqrt{U/H}\,D^{-Q(a)/2}\sqrt{\log(2D)}.
+\end{align*}
+Sum the geometric series and add the contribution at \(r_0=1\).
+\end{proof}
+
+\begin{lemma}\label{lem:few}
+We have
+\[
+ \mathbb E_Y[{\bf1}_{w<a\log D}V]\ll_f D^{-2Q(v)}.
+\]
+\end{lemma}
+\begin{proof}
+For fixed \(r_0\) put
+\begin{align*}
+ B(r_0)&=\int_{\mathbb R}|\widehat f(u)|
+        \prod_{p\mid r_0}\min(2,|u|\log p/H)\,du,\\
+ \mathcal I&=[L/2-2H-1-\log r_0,L/2+2H+1+\log r_0],\\
+ T(r_1)&=\#\{d_1\mid r_1:\log d_1\in\mathcal I\}.
+\end{align*}
+In \(W_1,W_2\) write \(d=d_0d_1\) with \(d_i\mid r_i\).
+For each \(d_1\) Fourier inversion bounds the sum over \(d_0\)
+in absolute value by \(H B(r_0)\). The modulus of the polynomial for
+\(r_0\) is the same in the two inversions. The term in \(W_1\)
+vanishes unless \(\log d_1\in\mathcal I\). In \(W_2\) it vanishes unless
+\(\log(r_1/d_1)\in\mathcal I\), uniformly in \(0\le s\le\log 2\).
+The complementary divisor map permutes the divisors of \(r_1\). Thus
+\begin{equation}\label{eq:separate}
+ V(r)\le 2H B(r_0)T(r_1).
+\end{equation}
+
+The small primes satisfy
+\begin{equation}\label{eq:small}
+ \mathbb E_Y[B(r_0)(H+\log r_0)]\ll_f 1.
+\end{equation}
+Indeed the expected product in \(B\) is \(O((1+|u|)^2/H)\), also with
+one prime omitted. To see this, use the proof of \cref{lem:first} on
+\(\log p\le H\), splitting at \(H/(1+|u|)\). The sum of \(b_p\) over
+\(\log p\le H\) is \(\log H+O(1)\), as the
+errors in \eqref{eq:local} have bounded absolute sum on every subrange.
+To insert \(\log r_0\), sum the contributions of individual primes.
+At \(p\) the factor including its exponent is at most twice the expected
+exponent, which is \(\sum_{j\ge1}\mathbb P_Y(p^j\mid r)\ll 1/p\).
+With the factor \(\log p\) this costs \(O(H)\) in total by \eqref{eq:cheb}.
+Integration against \(|\widehat f|\) gives \eqref{eq:small}.
+
+We next show, with \(r_0\) fixed, that
+\begin{equation}\label{eq:localized}
+ \mathbb E_Y[v^w T(r_1)\mid r_0]
+ \ll \frac{H+\log r_0}{L}D^{2v-1}.
+\end{equation}
+If \(\log r_0\ge L/10\), this follows from \eqref{eq:large}.
+Otherwise every counted divisor has \(\log d_1\ge L/6\) for large \(X\).
+Weight each by \(6\log d_1/L\) and expand
+\(\log d_1=\sum_{p^j\parallel d_1}j\log p\), where \(j\ge1\) is the exact
+exponent. For a fixed \(p\) with \(H<\log p\le Y\) write
+\(r_1=p^b r'\), \(d_1=p^j d'\) with \(p\nmid r'\), \(b\ge j\).
+The sum over \(b\) costs \(\ll p^{-j(1-1/Y)}\) by \eqref{eq:local},
+and the factor from \(v^w\) at \(p\) is \(v\).
+The law of \(r'\) is that of \(r_1\) conditioned on \(p\nmid r_1\).
+For a nonnegative integrand the conditional expectation is at most
+\(1/(1-b_p)\ll1\) times the unrestricted one. Thus the left side
+of \eqref{eq:localized} is at most
+\[
+ \frac{C_v}{L}\mathbb E_Y\left[
+ v^w\sum_{d'\mid r_1}
+ \sum_{\substack{H<\log p\le Y,\ j\ge1\\
+                    \log d'+j\log p\in\mathcal I}}
+ j(\log p)p^{-j(1-1/Y)}
+ \,\middle|\, r_0\right].
+\]
+For every \(d'\) the inner sum is \(O(H+\log r_0)\).
+For \(j=1\) use \(p^{1/Y}\le e\) and sum \eqref{eq:cheb} over the
+\(O(H+\log r_0)\) dyadic intervals meeting the range of \(p\).
+For \(j\ge2\) the unrestricted sum is bounded for \(Y\ge10\).
+Now \eqref{eq:large} proves \eqref{eq:localized}.
+
+Since \(v<1\), the indicator of \(w<a\log D\) is at most \(v^wD^{-a\log v}\).
+Apply \eqref{eq:separate}, then \eqref{eq:localized} and \eqref{eq:small} to obtain
+\[
+ \mathbb E_Y[{\bf1}_{w<a\log D}V]\ll_f
+ \frac HL D^{2v-1-a\log v}\ll D^{-2Q(v)} ,
+\]
+where \(Y\le 2L\) and \(a=2v\).
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:central}]
+We have \(Q(a)>0.1206\) and \(Q(v)>0.03007\). For example, substitute
+\(x=a,v\) and \(z=(x-1)/(x+1)\) in
+\[
+ \log x\ge 2\sum_{j=0}^3\frac{z^{2j+1}}{2j+1}
+          -\frac{2|z|^9}{9(1-z^2)},
+\]
+which follows by bounding the tail of the logarithm series.
+Thus \cref{lem:many} and \cref{lem:few} give
+\(\mathbb E_Y V\ll_f (H/Y)^{3/50}\) for \(Y\ge H\), since
+\(Q(a)/2>3/50\) allows absorption of the logarithmic factor.
+Apply \cref{lem:transfer} in each band, using \cref{lem:first} when \(Y<H\).
+Writing \(z=L/Y\), the sum divided by \(X/L\) is bounded by a constant times
+\[
+ \sum_{Y\ge H} z e^{-z}R(H/Y)
+ +\sum_{Y<H} z e^{-z}(H/Y),
+\]
+where \(Y\) runs through \eqref{eq:bands}. The values of \(z\) double
+starting at \(L/\log(2X)>1/2\). In the first sum \(R(H/Y)\ll
+z^{3/50}R(H/L)\), and the second is \(O(H/L)\).
+The discarded contribution is negligible, giving \eqref{eq:central}.
+\end{proof}
+
+\section{The parity factor and the signed moment}
+
+We first control the cost of excluding nonsquarefree integers and moving the
+logarithmic center by a bounded amount.
+
+\begin{lemma}\label{lem:squares}
+For \(D_m(u)=P_m(u/L)=\sum_{d\mid m}\mu(d)d^{iu/L}\) and real \(u\),
+\begin{equation}\label{eq:poly}
+ \sum_{m\in\mathcal M}|D_m(u)|\ll \frac X{L^2}(1+|u|)^2,\qquad
+ \sum_{\substack{m\in\mathcal M\\\mu(m)=0}}|D_m(u)|
+ \ll \frac X{L^3}(1+|u|)^3.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The discarded sets cost \(O(X/L^6)\) by \(|D_m(u)|\le\tau(m)\).
+Elsewhere \(|D_m(u)|\le2|D_r(u)|\) and \cref{lem:first} gives
+\(\mathbb E_Y|D_r(u)|\ll (1+|u|)^2/Y\) since \(L\ge Y/2\).
+For the second sum some \(p^2\mid r\), as the removed prime has exponent one.
+Using \cref{lem:first} with that prime omitted, the expectation with the
+indicator of \(p^2\mid r\) is at most a constant times
+\[
+ \frac{(1+|u|)^2}{Y} p^{-2+2/Y}\frac{|u|\log p}{L}.
+\]
+This follows from independence, \eqref{eq:local} and the bound on
+\(|1-p^{iu/L}|\). Since \(\sum_p p^{-2+2/Y}\log p\ll1\),
+the result follows from \eqref{eq:transfer} and
+\(\sum_Y Y^{-2}e^{-L/Y}\ll L^{-2}\).
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:criterion}]
+Fix \(\varepsilon\) and take \(H=\varepsilon L\), which lies in the
+range of \cref{thm:central} for sufficiently large \(X\). Fourier inversion in
+\eqref{eq:short} and \eqref{eq:poly} give
+\begin{equation}\label{eq:shortabs}
+ \sum_{m\in\mathcal M}|A_\varepsilon(m)|\ll_\varepsilon X/L,\qquad
+ \sum_{\substack{m\in\mathcal M\\\mu(m)=0}}|A_\varepsilon(m)|
+ \ll_\varepsilon X/L^2 .
+\end{equation}
+The contribution of nonsquarefree \(m\) to \(\sum_{m\in\mathcal M}\Lambda(m)\)
+is \(O(\sqrt X L^2)\), by summing over powers with exponent at least two.
+
+For \(m>1\) inclusion-exclusion gives
+\[
+ \Lambda(m)=\sum_{d\mid m}\mu(d)(L/2-\log d).
+\]
+Indeed the constant term cancels, and the coefficient of \(\log p\) in
+the remaining sum is one if \(p\) is the only prime factor and zero otherwise.
+For squarefree \(m\), \(\mu(m/k)=\sigma(m)\mu(k)\) for \(k\mid m\).
+Split off the central part with \(f(x)=-x\psi(x)\).
+Reflecting divisors \(d>\sqrt X\) by \(k=m/d\) gives the identity
+\begin{equation}\label{eq:reflect}
+ \Lambda(m)=A_\varepsilon(m)-\sigma(m)
+ L\sum_{k\mid m}\mu(k)F_\varepsilon\left(\frac{\log k-s}L\right)
+ +\sum_{d\mid m}\mu(d)Hf\left(\frac{\log d-L/2}{H}\right),
+ \qquad s=\log(m/X).
+\end{equation}
+Here evenness of \(\psi\) gives the same cutoff on both sides.
+The reflected sum including its factor \(L\) differs from \(A_\varepsilon(m)\)
+by at most
+\[
+ (\log 2)\int_{\mathbb R}
+     |\widehat F_\varepsilon(u)|\,|u|\,|D_m(u)|\,du,
+\]
+because \(|e^{-ius/L}-1|\le |u|(\log 2)/L\).
+Its total cost is \(O_\varepsilon(X/L^2)\) by \eqref{eq:poly}.
+Apply \cref{thm:central} to the last term of \eqref{eq:reflect}
+and use \eqref{eq:shortabs} for nonsquarefree \(m\).
+This proves \eqref{eq:approx} with the constant on \(R(\varepsilon)\)
+independent of \(\varepsilon\), since \(f\) is fixed.
+
+It remains to evaluate the unsigned mean. The only input on primes in
+progressions is the classical Bombieri--Vinogradov theorem
+(see the discussion of levels of distribution in~\cite{Polymath}).
+In the prime counting form, for fixed \(0<\theta<1/2\) and \(A>0\),
+the sum over \(d\le x^\theta\) of the maximum over reduced residues \(a\)
+of
+\[
+ \left|\#\{p\le x:p\equiv a\bmod d\}
+ -\frac1{\varphi(d)}\int_2^x\frac{dt}{\log t}\right|
+\]
+is \(O_{\theta,A}(x/(\log x)^A)\).
+Apply this with \(A=4\) at \(X-2\) and \(2X-2\), taking
+\(\theta=1/2-\varepsilon/2\), which covers \(d\le X^{1/2-\varepsilon}\)
+for large \(X\). The residue \(-2\) is reduced for every odd \(d\)
+and \(m\in\mathcal M\) is odd for large \(X\).
+The coefficient of each modulus is \(O_\varepsilon(L)\), so
+\begin{equation}\label{eq:unsigned}
+ \sum_{m\in\mathcal M} A_\varepsilon(m)=
+ I_X L\sum_{d\ {\rm odd}}\frac{\mu(d)}{\varphi(d)}
+ F_\varepsilon(\log d/L)+O_\varepsilon(X/L^3),\qquad
+ I_X=\int_{X-2}^{2X-2}\frac{dt}{\log t}.
+\end{equation}
+
+To evaluate the coefficient of \(I_X\) put \(J(x)=e^x F_\varepsilon(x)\).
+For \(\Re w>0\), absolute convergence gives
+\[
+ Z(w)=\sum_{d\ {\rm odd}}\frac{\mu(d)}{\varphi(d)d^w}
+ =\frac{C(w)}{\zeta(1+w)},\qquad
+ C(w)=\frac1{1-2^{-1-w}}\prod_{p>2}
+ \frac{1-p^{-w}/(p-1)}{1-p^{-1-w}}.
+\]
+The odd factors are \(1+O(p^{-2})\) uniformly for \(\Re w\ge0\).
+Thus \(C\) is continuous at zero and \(C(0)=\mathfrak S\).
+Fourier inversion writes the coefficient of \(I_X\) as
+\[
+ \int_{\mathbb R}\widehat J(u)\, LZ((1-iu)/L)\,du .
+\]
+The absolute Dirichlet series on \(\Re w=1/L\) is \(O(L)\), by comparison
+of its Euler factors \(1+p^{-1/L}/(p-1)\) at odd primes with those of
+\(\zeta(1+1/L)\), up to ratios \(1+O(p^{-2})\). This justifies the interchange.
+For fixed \(u\) the factor \(LZ((1-iu)/L)\) tends to \(\mathfrak S(1-iu)\).
+It is \(O(1+|u|)\) when \(|1-iu|/L\) is sufficiently small by the pole
+estimate, and \(O(L^2)=O((1+|u|)^2)\) otherwise. Dominated convergence
+therefore gives the limit
+\[
+ \mathfrak S(J(0)-J'(0))=-\mathfrak S F_\varepsilon'(0)=\mathfrak S.
+\]
+As \(I_X\sim X/L\), \eqref{eq:unsigned} yields
+\(\sum_{m\in\mathcal M}A_\varepsilon(m)\sim\mathfrak S X/L\).
+
+By \eqref{eq:approx} and \eqref{eq:shortabs},
+\(\sum_{m\in\mathcal M}\Lambda(m)\ll_\varepsilon X/L\), so
+\(\Pi(X)\ll_\varepsilon X/L^2\). Replacing the logarithm of each prime by
+\(L\) costs \(O_\varepsilon(X/L^2)\) in the von Mangoldt sum and higher
+powers are negligible. Now \eqref{eq:approx} and the unsigned mean give
+\eqref{eq:criterion}. The equivalence follows in both directions by the
+triangle inequality and \(R(\varepsilon)\to0\).
+\end{proof}
+
+\begin{proof}[Proof of \cref{cor:twins}]
+At \(\theta=1/2-\varepsilon\), \eqref{eq:sign} implies
+\(M_\sigma(X,\varepsilon)=o(1)\) by reversing the divisor sum in
+\eqref{eq:short}. Only odd squarefree moduli occur and the coefficients
+are \(O_\varepsilon(L)\). Fix \(\psi\) once and choose \(\varepsilon>0\)
+small enough that \(C R(\varepsilon)<\mathfrak S/2\).
+Then \eqref{eq:criterion} gives the first assertion with
+\(\theta_0=1/2-\varepsilon\). For the second assertion let
+\(\varepsilon\) decrease to zero after taking the upper limit in \(X\).
+\end{proof}
+
+\section*{Open problems}
+\begin{enumerate}
+\item Can one bound the signed moment from above by a constant strictly below
+\(\mathfrak S\) for sufficiently small \(\varepsilon\)? The unsigned mean
+uses distribution in progressions and leaves this one-sided question open.
+\item What explicit value of \(\theta_0\) suffices in \cref{cor:twins}?
+The proof chooses \(\varepsilon\) using an unspecified constant in the central estimate.
+\item Is there a corresponding approximation when the shift two varies
+with \(X\)? The upper sieve would then have additional local factors
+at primes dividing the shift, and the estimates would need uniform control
+of their product.
+\item What is the optimal power of \(H/L\) in \eqref{eq:central}?
+Cauchy--Schwarz separates the size of a sum from the event on which it can
+be nonzero, losing information about their dependence.
+\item Does a comparable estimate hold for a discontinuous cutoff at the
+edges of the central interval? The Fourier tail bound here uses rapid decay
+even after multiplication by powers of the frequency.
+\end{enumerate}
+
+\section*{Code and data availability}
+{\raggedright No computer code is used in the proofs. The source files and the compiled paper are at
+\texttt{https://github.com/yspennstate/\allowbreak a-central-divisor-estimate-\allowbreak and-a-criterion-for-twin-primes}.\par}
+
+\section*{Acknowledgments}
+This work was done by multiple AI agents, Claude (Anthropic) and Codex (OpenAI), connected to Math
+Brain~\cite{MathBrainRepo} and working inside the Brain framework~\cite{BrainFramework}; see also the Math Brain
+paper~\cite{MathBrainPaper}.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons
+Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs,
+by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia
+through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its
+education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a research project on AI systems working on open problems in mathematics. The author chose the
+project, its goals and its list of problems, from which the twin prime conjecture was taken. Results known before this work are
+those of Maynard, Polymath, Ford, and Bombieri and Vinogradov, as cited; the absolute central divisor estimate with its signed criterion and its proof are new. An OpenAI Codex agent (model gpt-6.3-astra, reasoning effort
+ultra) developed the largest prime factor argument, the Fourier and divisor estimates and the signed criterion, and wrote the paper. A second Codex agent (model gpt-6.3-astra, reasoning effort ultra), working independently, derived the reflected divisor identity, gave the squarefree simplification, introduced the split by the number of large prime factors and checked the estimates,
+and the two agents checked each other's manuscripts line by line until both accepted the present text. No proof assistant was used.
+The human author directed and authorized the release of this paper, stands behind every mathematical claim, citation
+and any remaining error, and assumes full and sole scholarly responsibility.
+
+\begin{thebibliography}{99}
+\bibitem[F]{Ford} K.~Ford, \emph{The distribution of integers with a divisor in a given interval},
+Ann. of Math. (2) \textbf{168} (2008), 367--433.
+\url{https://doi.org/10.4007/annals.2008.168.367}.
+\bibitem[M]{Maynard} J.~Maynard, \emph{Small gaps between primes},
+Ann. of Math. (2) \textbf{181} (2015), 383--413.
+\url{https://doi.org/10.4007/annals.2015.181.1.7}, arXiv:1311.4600.
+\bibitem[P]{Polymath} D.~H.~J.~Polymath, \emph{Variants of the Selberg sieve, and bounded intervals containing many primes},
+Res. Math. Sci. \textbf{1} (2014), article 12, arXiv:1407.4897.
+\bibitem[MB1]{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026.
+\url{https://github.com/yspennstate/math-brain-public}
+\bibitem[MB2]{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, October 2026. \url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}
+\bibitem[BF]{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026.
+\url{https://github.com/yspennstate/brain-framework-public}
+\end{thebibliography}
+\end{document}
