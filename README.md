@@ -8,4 +8,4 @@ For \(X<mle2X\) with \(m-2\) prime, we approximate \(Lambda(m)\) by a divisor su
 
 Paper: [a-central-divisor-estimate-and-a-criterion-for-twin-primes.pdf](a-central-divisor-estimate-and-a-criterion-for-twin-primes.pdf)
 
-DOI: [10.5281/zenodo.25154156](https://doi.org/10.5281/zenodo.25154156)
+DOI: [10.5281/zenodo.25154155](https://doi.org/10.5281/zenodo.25154155)
